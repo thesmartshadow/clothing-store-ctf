@@ -1,0 +1,12 @@
+services:
+  challenge:
+    build: ./challenge
+    container_name: clothing-store-ctf
+    ports:
+      - "8081:80"
+    environment:
+      - FLAG=UOB{broken_access_control_idor_orders}
+      - SECRET_KEY=change_me_in_production
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
